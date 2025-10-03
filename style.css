@@ -1,0 +1,99 @@
+/* style.css - single CSS file for the whole project */
+:root{
+  --bg: #0f1724;
+  --card: #172033;
+  --muted: #9aa6ba;
+  --accent: #6c7cff;
+  --danger: #e05a6b;
+  --glass: rgba(255,255,255,0.04);
+}
+
+*{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(180deg,#071020 0%, #0f1724 100%);
+  color:#e6eef8;
+  padding:28px;
+}
+
+.container{
+  width:100%;
+  max-width:780px;
+  background:var(--card);
+  border-radius:12px;
+  padding:22px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+h1{margin:0 0 16px 0;text-align:center;font-size:20px;color:var(--accent)}
+
+.form{
+  display:flex;
+  gap:10px;
+  margin-bottom:12px;
+}
+.form input[type="text"]{
+  flex:1;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.04);
+  background:var(--glass);
+  color:inherit;
+  outline:none;
+}
+.form input[type="date"]{
+  width:170px;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.04);
+  background:var(--glass);
+  color:inherit;
+}
+.form button{
+  width:44px;
+  border-radius:8px;
+  border:none;
+  background:var(--accent);
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.controls{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+}
+.controls .left{display:flex;gap:8px;align-items:center}
+.controls select, .controls input[type="text"]{
+  padding:8px 10px;border-radius:8px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);color:inherit;
+}
+button.danger{background:var(--danger);padding:8px 12px;border-radius:8px;border:none;color:white;cursor:pointer}
+
+.message{min-height:20px;margin-bottom:8px;color:var(--muted);font-size:13px}
+
+.todo-table{width:100%;border-collapse:collapse;background:transparent}
+.todo-table thead th{font-weight:700;text-align:left;padding:10px;border-bottom:1px solid rgba(255,255,255,0.03);color:var(--muted);font-size:13px}
+.todo-table tbody td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.02)}
+.actions button{margin-right:6px;padding:6px 8px;border-radius:6px;border:none;cursor:pointer}
+.btn-small{font-size:13px}
+.btn-done{background:transparent;border:1px solid rgba(108,124,255,0.18);color:var(--accent)}
+.btn-delete{background:transparent;border:1px solid rgba(224,90,107,0.12);color:var(--danger)}
+
+.status-pending{color:#ffd580;font-weight:600}
+.status-done{color:#9be6a7;font-weight:600;text-decoration:line-through}
+
+.hint{margin-top:12px;color:var(--muted);font-size:13px}
+@media (max-width:640px){
+  .form{flex-direction:column}
+  .form input[type="date"]{width:100%}
+  .controls{flex-direction:column;align-items:flex-start}
+}
